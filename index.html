@@ -120,20 +120,6 @@ document.getElementById("previous").onclick=()=>show(index-1);document.getElemen
 document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)&&!["BUTTON","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();show(index+1)}if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==="Home")show(0);if(e.key==="End")show(slides.length-1)});
 document.getElementById("fullscreen").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}};
 show(0);
-const qs=[
-["Which element refers to the speed of the beat?",["Timbre","Tempo","Texture","Harmony"],1],
-["What is a melody?",["A sequence of pitches forming a musical line","The speed of a piece","The quality of an instrument","A group of performers"],0],
-["Which term describes the quality or colour of a sound?",["Form","Tempo","Timbre","Rhythm"],2],
-["Where did hip-hop culture originate in the 1970s?",["Vienna","The Bronx","Liverpool","Nashville"],1],
-["Which genre is strongly associated with improvisation?",["Jazz","Classical","Country","K-pop"],0],
-["Who composed the Moonlight Sonata?",["Mozart","Beethoven","Bach","Chopin"],1],
-["What is active listening?",["Hearing music without attention","Analysing musical details and structure","Only reading song lyrics","Listening at maximum volume"],1],
-["Why should claims about music and concentration be qualified?",["Music affects everyone identically","Research outcomes depend on the person and context","Tempo has no effect on sound","All music improves memory"],1]
-];
-let qIndex=0,score=0,locked=false;const qa=document.getElementById("quizArea"),qsStatus=document.getElementById("quizStatus");
-function renderQuestion(){locked=false;const q=qs[qIndex];qa.innerHTML='<div class="quiztop"><span class="smallcaps">QUESTION '+(qIndex+1)+' OF '+qs.length+'</span><span class="caption">10 POINTS EACH</span></div><div class="question">'+q[0]+'</div><div class="answers">'+q[1].map((a,i)=>'<button data-answer="'+i+'">'+a+'</button>').join("")+'</div>';qa.querySelectorAll("button[data-answer]").forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const correct=Number(b.dataset.answer)===q[2];if(correct){score+=10;b.style.background="#e5f1e9";b.style.borderColor="#b7d4c1";qsStatus.textContent="Correct. Well done."; }else{b.style.background="#f8e8ee";qa.querySelectorAll("button[data-answer]")[q[2]].style.background="#e5f1e9";qsStatus.textContent="Not quite. The correct answer is: "+q[1][q[2]]+"."}document.getElementById("score").textContent="SCORE: "+score;const next=document.createElement("button");next.className="primary";next.style.marginTop="13px";next.textContent=qIndex===qs.length-1?"VIEW RESULTS":"NEXT QUESTION";next.onclick=()=>{qIndex++;if(qIndex<qs.length)renderQuestion();else showResults()};qa.appendChild(next)})}
-function showResults(){qa.innerHTML='<div class="question">Review complete.</div><h2 style="font:700 36px Georgia,serif;color:#b87590;margin:8px 0">'+score+' / 80</h2><p class="caption">'+(score>=70?"Excellent understanding.":score>=50?"Good work. Review the concepts you missed.":"A useful first attempt. Revisit the key terms and try again.")+'</p><button class="primary" id="retry">RETRY QUIZ</button>';document.getElementById("retry").onclick=()=>{qIndex=0;score=0;document.getElementById("score").textContent="SCORE: 0";qsStatus.textContent="Take your time and think carefully.";renderQuestion()};qsStatus.textContent="You have completed the knowledge check."}
-document.getElementById("beginQuiz").onclick=()=>{qIndex=0;score=0;document.getElementById("score").textContent="SCORE: 0";renderQuestion()};
 })();
 </script>
 </body></html>
