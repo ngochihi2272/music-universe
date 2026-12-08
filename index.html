@@ -185,50 +185,133 @@ body{font-family:Arial,Helvetica,sans-serif}
 <footer class="footer"><button class="nav" id="previous">← PREVIOUS</button><div class="dots" id="dots" aria-label="Slide navigation"></div><button class="nav next" id="next">NEXT →</button></footer>
 </div>
 <script>
-(function(){
-const slides=[...document.querySelectorAll(".slide")],dots=document.getElementById("dots");let index=0;
-slides.forEach((s,i)=>{const d=document.createElement("button");d.className="dot";d.title="Slide "+(i+1)+": "+s.dataset.title;d.setAttribute("aria-label",d.title);d.onclick=()=>show(i);dots.appendChild(d)});
 
-function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle("active",i===index));[...dots.children].forEach((d,i)=>d.classList.toggle("active",i===index));document.getElementById("counter").textContent=String(index+1).padStart(2,"0")+" / "+slides.length;document.getElementById("progress").style.width=((index+1)/slides.length*100)+"%";document.getElementById("chapterName").textContent=slides[index].dataset.title.toUpperCase();document.getElementById("previous").disabled=index===0;document.getElementById("next").disabled=index===slides.length-1;slides[index].scrollTop=0}
-function jumpTo(id){const target=slides.findIndex(s=>s.id===id);if(target!==-1)show(target)}
-document.getElementById("previous").onclick=()=>show(index-1);document.getElementById("next").onclick=()=>show(index+1);
-document.addEventListener("click",e=>{const jump=e.target.closest("[data-jump]");if(jump){e.preventDefault();jumpTo(jump.dataset.jump)}});
-document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)&&!["BUTTON","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();show(index+1)}if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==="Home")show(0);if(e.key==="End")show(slides.length-1)});
-document.getElementById("fullscreen").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}};
-const gameSets=[{"id":"game-melody","qs":[["What does melodic contour describe?",["The overall shape of a melody’s pitch movement","The loudness of a performance","The speed of the beat","The instruments in an ensemble"],0],["A melody moving from low pitches to high pitches is…",["Descending","Ascending","Static","Syncopated"],1],["A short, recognisable musical idea is a…",["Motif","Meter","Timbre","Rest"],0],["The distance between two pitches is an…",["Interval","Ostinato","Texture","Tempo"],0],["Which term means notes are smoothly connected?",["Staccato","Legato","Accent","Tremolo"],1]]},{"id":"game-rhythm","qs":[["What does BPM stand for?",["Bars per melody","Beats per minute","Bass per measure","Beats per motif"],1],["The regular underlying beat is called the…",["Pulse","Timbre","Harmony","Phrase"],0],["The grouping of strong and weak beats is…",["Meter","Melody","Dynamics","Register"],0],["Emphasising an off-beat is known as…",["Legato","Syncopation","Crescendo","Unison"],1],["A repeated rhythmic pattern is an…",["Ostinato","Interval","Arpeggio","Cadence"],0]]},{"id":"game-instruments","qs":[["Which is a bowed string instrument?",["Violin","Flute","Trumpet","Snare drum"],0],["Which family produces sound through vibrating air in a tube?",["Percussion","Woodwind","Strings","Electronic"],1],["A trumpet belongs to which family?",["Brass","Woodwind","Strings","Keyboard"],0],["A xylophone is generally classified as…",["Percussion","Brass","Woodwind","String"],0],["Which keyboard instrument uses hammers to strike strings?",["Piano","Clarinet","Cello","Oboe"],0]]},{"id":"game-vietnam","qs":[["Which Vietnamese instrument has one string and a flexible pitch-bending rod?",["Đàn bầu","Đàn tranh","Đàn nhị","Sáo trúc"],0],["Đờn ca tài tử is especially associated with…",["Southern Vietnam","Northern mountains","Central Highlands only","The Red River Delta"],0],["Which tradition is known for alternating folk singing in northern Vietnam?",["Quan họ","Cải lương","Nhã nhạc","Chèo"],0],["Which instrument is a bamboo flute?",["Sáo trúc","Đàn đáy","Đàn bầu","Trống cơm"],0],["Nhã nhạc is historically associated with…",["Vietnamese royal court music","Modern electronic dance music","Northern work songs","Contemporary rock"],0]]},{"id":"game-genre","qs":[["Which genre is especially associated with improvisation and swing?",["Jazz","Country","Classical","K-pop"],0],["Hip-hop culture emerged in the 1970s in…",["The Bronx, New York","Vienna","Liverpool","Nashville"],0],["Which genre often features amplified guitars and a strong backbeat?",["Rock","Baroque","Ambient","Gregorian chant"],0],["K-pop is most closely associated with…",["South Korea","Brazil","Jamaica","Ireland"],0],["Country music developed especially strongly in…",["The United States","Japan","Egypt","Norway"],0]]},{"id":"game-composers","qs":[["Who composed the Moonlight Sonata?",["Ludwig van Beethoven","Wolfgang Amadeus Mozart","Johann Sebastian Bach","Frédéric Chopin"],0],["Mozart is strongly associated with which period?",["Classical","Romantic","Impressionist","Minimalist"],0],["Which artist is known as the King of Pop?",["Michael Jackson","Elvis Presley","Ed Sheeran","Bruno Mars"],0],["Which singer-songwriter released the album 1989?",["Taylor Swift","Billie Eilish","Adele","Beyoncé"],0],["Billie Eilish is known for a distinctive approach to…",["Alternative pop","Baroque opera","Traditional court music","Ragtime"],0]]}];
-function initGame(game){
- const root=document.getElementById(game.id);if(!root)return;
- const question=root.querySelector("[data-question]"),answers=root.querySelector("[data-answers]"),feedback=root.querySelector("[data-feedback]"),next=root.querySelector("[data-next]"),scoreLabel=root.querySelector("[data-score]"),stage=root.querySelector("[data-stage]"),livesLabel=root.querySelector("[data-lives]"),bar=root.querySelector("[data-progress]");
- let round=0,score=0,lives=3,locked=false,correctIndex=0;
+(function(){
+"use strict";
+const slides=Array.from(document.querySelectorAll(".slide"));
+const dots=document.getElementById("dots");
+let current=0;
+slides.forEach((slide,i)=>{
+ const dot=document.createElement("button");
+ dot.type="button";dot.className="dot";dot.title="Slide "+(i+1)+": "+slide.dataset.title;
+ dot.setAttribute("aria-label",dot.title);dot.addEventListener("click",()=>show(i));dots.appendChild(dot);
+});
+function show(n){
+ current=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>s.classList.toggle("active",i===current));
+ Array.from(dots.children).forEach((d,i)=>d.classList.toggle("active",i===current));
+ const counter=document.getElementById("counter"),progress=document.getElementById("progress"),chapter=document.getElementById("chapterName");
+ if(counter)counter.textContent=String(current+1).padStart(2,"0")+" / "+slides.length;
+ if(progress)progress.style.width=((current+1)/slides.length*100)+"%";
+ if(chapter)chapter.textContent=(slides[current].dataset.title||"").toUpperCase();
+ const prev=document.getElementById("previous"),next=document.getElementById("next");
+ if(prev)prev.disabled=current===0;if(next)next.disabled=current===slides.length-1;
+ slides[current].scrollTop=0;
+}
+function jumpTo(id){const target=slides.findIndex(s=>s.id===id);if(target>=0)show(target)}
+document.addEventListener("click",function(e){
+ const jump=e.target.closest("[data-jump]");
+ if(jump){e.preventDefault();jumpTo(jump.dataset.jump)}
+});
+document.getElementById("previous").addEventListener("click",()=>show(current-1));
+document.getElementById("next").addEventListener("click",()=>show(current+1));
+document.addEventListener("keydown",function(e){
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();show(current+1)}
+ else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(current-1)}
+ else if(e.key==="Home")show(0);
+ else if(e.key==="End")show(slides.length-1);
+});
+const full=document.getElementById("fullscreen");
+if(full)full.addEventListener("click",async()=>{
+ try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}
+ catch(error){full.textContent="FULLSCREEN UNAVAILABLE"}
+});
+const games={
+"game-melody":[
+["What does melodic contour describe?",["The overall shape of a melody’s pitch movement","The loudness of a performance","The speed of the beat","The instruments in an ensemble"],0],
+["A melody moving from low pitches to high pitches is…",["Descending","Ascending","Static","Syncopated"],1],
+["A short, recognisable musical idea is a…",["Motif","Meter","Timbre","Rest"],0],
+["The distance between two pitches is an…",["Interval","Ostinato","Texture","Tempo"],0],
+["Which term means notes are smoothly connected?",["Staccato","Legato","Accent","Tremolo"],1]],
+"game-rhythm":[
+["What does BPM stand for?",["Bars per melody","Beats per minute","Bass per measure","Beats per motif"],1],
+["The regular underlying beat is called the…",["Pulse","Timbre","Harmony","Phrase"],0],
+["The grouping of strong and weak beats is…",["Meter","Melody","Dynamics","Register"],0],
+["Emphasising an off-beat is known as…",["Legato","Syncopation","Crescendo","Unison"],1],
+["A repeated rhythmic pattern is an…",["Ostinato","Interval","Arpeggio","Cadence"],0]],
+"game-instruments":[
+["Which is a bowed string instrument?",["Violin","Flute","Trumpet","Snare drum"],0],
+["Which family produces sound through vibrating air in a tube?",["Percussion","Woodwind","Strings","Electronic"],1],
+["A trumpet belongs to which family?",["Brass","Woodwind","Strings","Keyboard"],0],
+["A xylophone is generally classified as…",["Percussion","Brass","Woodwind","String"],0],
+["Which keyboard instrument uses hammers to strike strings?",["Piano","Clarinet","Cello","Oboe"],0]],
+"game-vietnam":[
+["Which Vietnamese instrument has one string and a flexible pitch-bending rod?",["Đàn bầu","Đàn tranh","Đàn nhị","Sáo trúc"],0],
+["Đờn ca tài tử is especially associated with…",["Southern Vietnam","Northern mountains","Central Highlands only","The Red River Delta"],0],
+["Which tradition features alternating folk singing in northern Vietnam?",["Quan họ","Cải lương","Nhã nhạc","Chèo"],0],
+["Which instrument is a bamboo flute?",["Sáo trúc","Đàn đáy","Đàn bầu","Trống cơm"],0],
+["Nhã nhạc is historically associated with…",["Vietnamese royal court music","Electronic dance music","Northern work songs","Contemporary rock"],0]],
+"game-genre":[
+["Which genre is especially associated with improvisation and swing?",["Jazz","Country","Classical","K-pop"],0],
+["Hip-hop culture emerged in the 1970s in…",["The Bronx, New York","Vienna","Liverpool","Nashville"],0],
+["Which genre often features amplified guitars and a strong backbeat?",["Rock","Baroque","Ambient","Gregorian chant"],0],
+["K-pop is most closely associated with…",["South Korea","Brazil","Jamaica","Ireland"],0],
+["Country music developed especially strongly in…",["The United States","Japan","Egypt","Norway"],0]],
+"game-composers":[
+["Who composed the Moonlight Sonata?",["Ludwig van Beethoven","Wolfgang Amadeus Mozart","Johann Sebastian Bach","Frédéric Chopin"],0],
+["Mozart is strongly associated with which period?",["Classical","Romantic","Impressionist","Minimalist"],0],
+["Which artist is widely known as the King of Pop?",["Michael Jackson","Elvis Presley","Ed Sheeran","Bruno Mars"],0],
+["Which singer-songwriter released the album 1989?",["Taylor Swift","Billie Eilish","Adele","Beyoncé"],0],
+["Billie Eilish is known for a distinctive approach to…",["Alternative pop","Baroque opera","Traditional court music","Ragtime"],0]]
+};
+function initGame(id,questions){
+ const root=document.getElementById(id);if(!root)return;
+ const question=root.querySelector("[data-question]"),answers=root.querySelector("[data-answers]");
+ const feedback=root.querySelector("[data-feedback]"),next=root.querySelector("[data-next]");
+ const scoreLabel=root.querySelector("[data-score]"),stage=root.querySelector("[data-stage]");
+ const livesLabel=root.querySelector("[data-lives]"),bar=root.querySelector("[data-progress]");
+ const restart=root.querySelector("[data-restart]");
+ let round=0,score=0,lives=3,locked=false,finished=false,correctPosition=0;
  function render(){
-  locked=false;const item=game.qs[round];const opts=item[1].map((label,i)=>({label,correct:i===item[2]}));
-  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
-  correctIndex=opts.findIndex(o=>o.correct);question.textContent=item[0];
-  answers.innerHTML=opts.map((o,i)=>'<button type="button" data-answer="'+i+'">'+o.label+'</button>').join("");
-  feedback.textContent="Choose an answer to earn a star!";next.disabled=true;
-  next.textContent=round===game.qs.length-1||lives===0?"SEE RESULTS →":"NEXT LEVEL →";
-  stage.textContent="LEVEL "+(round+1)+" / "+game.qs.length;
+  locked=false;finished=false;
+  const item=questions[round];
+  const options=item[1].map((label,index)=>({label,correct:index===item[2]}));
+  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
+  correctPosition=options.findIndex(option=>option.correct);
+  question.textContent=item[0];
+  answers.innerHTML=options.map((option,index)=>'<button type="button" data-answer="'+index+'">'+option.label+'</button>').join("");
+  answers.querySelectorAll("[data-answer]").forEach(button=>button.addEventListener("click",()=>{
+   if(locked||finished)return;
+   locked=true;const chosen=Number(button.dataset.answer),isCorrect=chosen===correctPosition;
+   answers.querySelectorAll("button").forEach((b,index)=>{b.disabled=true;if(index===correctPosition)b.classList.add("correct")});
+   if(isCorrect){score+=20;feedback.textContent="★ Excellent! Correct answer — 20 points earned."}
+   else{lives=Math.max(0,lives-1);button.classList.add("wrong");feedback.textContent="Good try! The correct answer is: "+options[correctPosition].label+"."}
+   scoreLabel.textContent="⭐ SCORE: "+score;
+   livesLabel.textContent="♥ ".repeat(lives)+"♡ ".repeat(3-lives)+" "+lives+" LIVES";
+   next.disabled=false;next.textContent=(round===questions.length-1||lives===0)?"VIEW RESULTS →":"NEXT QUESTION →";
+  }));
+  feedback.textContent="Choose an answer to earn a star.";
+  next.disabled=true;next.textContent=(round===questions.length-1)?"VIEW RESULTS →":"NEXT QUESTION →";
+  stage.textContent="QUESTION "+(round+1)+" / "+questions.length;
   scoreLabel.textContent="⭐ SCORE: "+score;
   livesLabel.textContent="♥ ".repeat(lives)+"♡ ".repeat(3-lives)+" "+lives+" LIVES";
-  bar.style.width=(round/game.qs.length*100)+"%";
-  answers.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{
-   if(locked)return;locked=true;const selected=Number(btn.dataset.answer),good=selected===correctIndex;
-   answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===correctIndex)b.classList.add("correct")});
-   if(good){score+=20;feedback.textContent="★ Excellent! +20 points — you got it!"}
-   else{lives=Math.max(0,lives-1);btn.classList.add("wrong");feedback.textContent="Good try! Correct answer: "+opts[correctIndex].label}
-   scoreLabel.textContent="⭐ SCORE: "+score;livesLabel.textContent="♥ ".repeat(lives)+"♡ ".repeat(3-lives)+" "+lives+" LIVES";next.disabled=false;
-  }));
+  bar.style.width=(round/questions.length*100)+"%";
  }
- function finish(){bar.style.width="100%";question.textContent=lives===0?"GAME OVER":"CHALLENGE COMPLETE!";answers.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:48px">🏆 ⭐ 🎵</div>';feedback.textContent="Final score: "+score+" / "+(game.qs.length*20)+" points. "+(lives===0?"Restart and try again!":"You are a Music Explorer!");next.disabled=true;next.textContent="COMPLETED";}
- next.addEventListener("click",()=>{if(!locked)return;if(round<game.qs.length-1&&lives>0){round++;render()}else finish()});
- root.querySelector("[data-restart]").addEventListener("click",()=>{round=0;score=0;lives=3;render()});
+ function finish(){
+  finished=true;bar.style.width="100%";
+  question.textContent=lives===0?"OUT OF LIVES!":"CHALLENGE COMPLETE!";
+  answers.innerHTML='<div class="arcade-result" style="grid-column:1/-1"><div style="font-size:54px">🏆 ⭐ 🎵</div><strong>'+score+' POINTS</strong><p>'+ (score>=80?"Outstanding musical knowledge!":"Keep exploring music and try again!")+'</p></div>';
+  feedback.textContent="You completed "+(round+1)+" of "+questions.length+" questions.";
+  next.disabled=true;next.textContent="COMPLETED";
+ }
+ next.addEventListener("click",()=>{if(!locked||finished)return;if(round<questions.length-1&&lives>0){round++;render()}else finish()});
+ restart.addEventListener("click",()=>{round=0;score=0;lives=3;render()});
  render();
 }
-gameSets.forEach(initGame);
-show(0);
-if(e.key==="End")show(slides.length-1)});
-document.getElementById("fullscreen").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}};
+Object.keys(games).forEach(id=>initGame(id,games[id]));
 show(0);
 })();
+
 </script>
 </body></html>
