@@ -134,10 +134,16 @@ body{font-family:Arial,Helvetica,sans-serif}
 .bear-doodle .headphone:before,.bear-doodle .headphone:after{content:"";position:absolute;top:17px;width:10px;height:16px;border:2px solid #765b91;border-radius:6px;background:#e9c7e8}
 @media(max-width:760px){.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arcade-answers{grid-template-columns:1fr}.bear-trio{gap:6px}.bear-doodle{transform:scale(.86)}}
 @media(max-width:500px){.arcade-grid{grid-template-columns:1fr}.arcade-title{margin-top:-43px}.arcade-shell{padding:19px}.bear-trio{gap:0}.bear-doodle{transform:scale(.78);margin:0 -5px}}
+
+.music-sticker-dock{position:fixed;z-index:4;left:17px;bottom:76px;display:flex;gap:9px;pointer-events:none}
+.music-sticker{width:49px;height:49px;border:2px solid #80678c;border-radius:15px;background:linear-gradient(145deg,#fff,#f3dced);display:grid;place-items:center;font-size:25px;box-shadow:0 4px 0 #b68eaf;transform:rotate(-7deg);animation:stickerBob 4s ease-in-out infinite}
+.music-sticker:nth-child(2){transform:rotate(6deg);animation-delay:.8s}.music-sticker:nth-child(3){transform:rotate(-3deg);animation-delay:1.4s}
+@keyframes stickerBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:620px){.music-sticker-dock{left:8px;bottom:68px;transform:scale(.78);transform-origin:bottom left}}
 </style>
 </head>
 <body>
-<div class="presentation"><div class="music-sky" aria-hidden="true"><span>♫</span><span>♪</span><span>✧</span><span>♬</span><span>♡</span></div><div class="sticker-float" aria-hidden="true"><i>♫</i><i>♪</i><i>✦</i><i>♬</i></div>
+<div class="presentation"><div class="music-sky" aria-hidden="true"><span>♫</span><span>♪</span><span>✧</span><span>♬</span><span>♡</span></div><div class="music-sticker-dock" aria-hidden="true"><span class="music-sticker">🎧</span><span class="music-sticker">💿</span><span class="music-sticker">🎵</span></div>
 <header class="header"><div class="wordmark">MUSIC <span>STUDIES</span> / PRESENTATION</div><div class="chapter" id="chapterName">INTRODUCTION</div><div class="headright"><span class="counter" id="counter">01 / 14</span><div class="progress"><span id="progress"></span></div><button class="nav" id="fullscreen" aria-label="Toggle fullscreen">FULL SCREEN</button></div></header>
 <main class="stage" id="stage">
 <section class="slide active" data-title="Introduction"><div class="inner cover"><div><span class="tag">AN INTRODUCTION TO MUSIC</span><h1 class="heading">Music:<br><em>Sound, Culture</em><br>& Expression</h1><p class="intro">An academic exploration of how music is organised, how it has developed across cultures, and why it remains an essential part of human life.</p><div class="keyline">“Music gives form to human experience through sound.”</div><p class="caption" style="margin-top:20px">A visual presentation · Concepts · History · Listening · Discussion</p></div><div class="art"><div class="orbit"></div><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♬</span><div class="record"></div></div></div></section>
