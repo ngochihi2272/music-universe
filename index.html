@@ -67,10 +67,77 @@ button{font:inherit;cursor:pointer}.presentation{height:100dvh;position:relative
 .arcade-bear-sticker{position:absolute;right:20px;top:15px;font-size:36px;transform:rotate(9deg)}
 @media(max-width:760px){.arcade-grid{grid-template-columns:repeat(2,1fr)}.arcade-answers{grid-template-columns:1fr}.bear-corner{transform:scale(.8);transform-origin:bottom right;right:6px}}
 @media(max-width:500px){.arcade-grid{grid-template-columns:1fr}.arcade-title{margin-top:-42px}.arcade-shell{padding:17px}.bear-corner{display:none}}
+
+/* Calm, illustrated music universe — clearer type and tactile sticker art */
+:root{--arcade:#e78ab8;--arcade-dark:#684d79;--arcade-lilac:#d9c9f1;--arcade-ink:#40354b}
+body{font-family:Arial,Helvetica,sans-serif}
+.heading{font-size:clamp(42px,5.6vw,76px);line-height:1.04;letter-spacing:-.035em}
+.intro{font-size:clamp(17px,1.55vw,20px);line-height:1.68}
+.subheading{font-size:24px}.eyebrow{font-size:12px;letter-spacing:.18em}
+.panel h3{font-size:22px}.panel p{font-size:15px;line-height:1.7}
+.slide{padding:clamp(28px,4.5vw,66px) clamp(24px,6.5vw,92px)}
+/* drifting music doodles, not floral decoration */
+.music-sky{position:absolute;inset:54px 0 65px;z-index:0;pointer-events:none;overflow:hidden}
+.music-sky span{position:absolute;font-family:Georgia,serif;color:#c58ba8;opacity:.32;animation:floatMusic 13s linear infinite}
+.music-sky span:nth-child(1){left:5%;bottom:-50px;font-size:36px}
+.music-sky span:nth-child(2){left:28%;bottom:-70px;font-size:24px;animation-delay:3s}
+.music-sky span:nth-child(3){right:20%;bottom:-60px;font-size:42px;animation-delay:6s}
+.music-sky span:nth-child(4){right:5%;bottom:-70px;font-size:27px;animation-delay:8s}
+.music-sky span:nth-child(5){left:65%;bottom:-60px;font-size:22px;animation-delay:10s}
+@keyframes floatMusic{0%{transform:translateY(0) rotate(-14deg);opacity:0}12%{opacity:.36}90%{opacity:.28}100%{transform:translateY(-110vh) rotate(18deg);opacity:0}}
+/* hand-drawn sticker accents */
+.sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 5px 2px #6d50621a)}
+.sticker-note{font:900 42px Georgia,serif;color:#b17bca;transform:rotate(-12deg)}
+.sticker-star{font-size:30px;color:#e6b85c}
+.sticker-heart{font-size:26px;color:#d77eaa}
+.sticker-tape{width:75px;height:22px;background:#f4c8dcaa;transform:rotate(-8deg);border-radius:4px}
+/* accessible, reliable game controls */
+.arcade-shell{position:relative;background:linear-gradient(145deg,#f7c5df,#edacd0 55%,#e59ac4);border:4px solid var(--arcade-dark);border-radius:27px;padding:clamp(22px,3vw,38px);box-shadow:inset 0 0 0 5px #fff0f7,0 10px 0 #a16e9d,0 20px 36px #5e45631c;color:var(--arcade-ink)}
+.arcade-shell:before{content:"";position:absolute;inset:9px;border:2px dashed #fff0f7;border-radius:19px;pointer-events:none}
+.arcade-title{position:relative;display:table;margin:-51px auto 24px;padding:13px 27px;border:4px solid var(--arcade-dark);border-radius:25px;background:linear-gradient(#fff0f7,#e9a5ca);box-shadow:inset 0 4px 0 #fff,0 6px 0 #a16e9d;color:#fff;font:900 clamp(24px,3vw,38px)/1.1 Arial,Helvetica,sans-serif;text-shadow:2px 3px 0 #684d79,-1px -1px 0 #684d79,1px -1px 0 #684d79}
+.arcade-stats{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin:16px 0 20px}
+.arcade-pill{background:#fffaff;border:2px solid #765c83;border-radius:15px;padding:9px 14px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #a783a7}
+.arcade-track{height:16px;border:2px solid #684d79;border-radius:20px;background:#fff;overflow:hidden;margin:13px 0 19px}
+.arcade-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6cf65,#df87b4);transition:width .3s}
+.arcade-question{background:#fffaff;border:3px solid #765c83;border-radius:20px;padding:24px;font:800 clamp(21px,2.5vw,30px)/1.35 Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 5px 0 #a783a7}
+.arcade-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.arcade-answers button,.arcade-action{border:3px solid #6e5278;border-radius:17px;background:linear-gradient(#fff,#eee5fa);padding:15px 17px;color:#493a53;font-weight:800;font-size:16px;line-height:1.35;box-shadow:0 5px 0 #8b6991;transition:transform .15s,box-shadow .15s}
+.arcade-answers button:hover,.arcade-action:hover{transform:translateY(-2px);box-shadow:0 7px 0 #8b6991}
+.arcade-answers button:focus-visible,.arcade-action:focus-visible,.arcade-choice:focus-visible{outline:4px solid #4d86bd;outline-offset:3px}
+.arcade-answers button.correct{background:#e5f4e4;border-color:#648c6c}.arcade-answers button.wrong{background:#ffe1e9;border-color:#b75f7b}
+.arcade-answers button:disabled{cursor:default;opacity:1}
+.arcade-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.arcade-action{background:linear-gradient(#f8d8e9,#d98bb8);color:white;text-shadow:1px 2px #815477;cursor:pointer}
+.arcade-action:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.arcade-feedback{min-height:30px;margin-top:14px;text-align:center;font-weight:800;font-size:16px;color:#684a70}
+.arcade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:25px}
+.arcade-choice{position:relative;border:3px solid #79577e;border-radius:21px;background:linear-gradient(145deg,#fff,#f5e6f7);padding:21px 15px;min-height:185px;text-align:center;color:#493a53;box-shadow:0 6px 0 #ad78a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .18s}
+.arcade-choice:hover{transform:translateY(-4px) rotate(-.5deg)}
+.arcade-choice .big-icon{font-size:43px;line-height:1}
+.arcade-choice strong{font:800 21px Georgia,"Times New Roman",serif}
+.arcade-choice small{font-size:14px;line-height:1.5;color:#75617a}
+.arcade-bear-sticker{display:none}
+.bear-trio{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:10px auto 18px;position:relative;z-index:1}
+.bear-doodle{width:88px;height:95px;position:relative;display:grid;place-items:center}
+.bear-doodle .body{position:absolute;bottom:3px;width:68px;height:65px;border:3px solid #51475c;border-radius:47% 47% 42% 42%;background:#b98164;box-shadow:inset 0 5px 0 #ffffff55}
+.bear-doodle .ear{position:absolute;top:8px;width:27px;height:27px;border:3px solid #51475c;border-radius:50%;background:#b98164}
+.bear-doodle .ear.left{left:7px}.bear-doodle .ear.right{right:7px}
+.bear-doodle.panda .body,.bear-doodle.panda .ear{background:#fffdf9}
+.bear-doodle.ice .body,.bear-doodle.ice .ear{background:#c8dce7}
+.bear-doodle .face{position:absolute;z-index:2;top:42px;width:43px;height:25px;border-radius:50%;background:#f8e9df}
+.bear-doodle .face:before,.bear-doodle .face:after{content:"";position:absolute;top:-5px;width:5px;height:7px;background:#302b35;border-radius:50%}
+.bear-doodle .face:before{left:9px}.bear-doodle .face:after{right:9px}
+.bear-doodle .mouth{position:absolute;z-index:3;top:57px;width:8px;height:5px;border-bottom:2px solid #594454;border-radius:50%}
+.bear-doodle .label{position:absolute;bottom:-9px;z-index:4;border:2px solid #6d587b;border-radius:12px;background:#fff8fc;padding:3px 7px;font:800 10px Arial;color:#6d587b;white-space:nowrap}
+.bear-doodle.panda{transform:translateY(-7px)}.bear-doodle.ice{transform:scale(.94)}
+.bear-doodle .headphone{position:absolute;z-index:5;top:5px;width:48px;height:35px;border:4px solid #8b6eaa;border-bottom:0;border-radius:30px 30px 0 0}
+.bear-doodle .headphone:before,.bear-doodle .headphone:after{content:"";position:absolute;top:17px;width:10px;height:16px;border:2px solid #765b91;border-radius:6px;background:#e9c7e8}
+@media(max-width:760px){.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arcade-answers{grid-template-columns:1fr}.bear-trio{gap:6px}.bear-doodle{transform:scale(.86)}}
+@media(max-width:500px){.arcade-grid{grid-template-columns:1fr}.arcade-title{margin-top:-43px}.arcade-shell{padding:19px}.bear-trio{gap:0}.bear-doodle{transform:scale(.78);margin:0 -5px}}
 </style>
 </head>
 <body>
-<div class="presentation"><div class="sticker-float" aria-hidden="true"><i>♫</i><i>♪</i><i>✦</i><i>♬</i></div><div class="bear-corner" aria-hidden="true"><div class="bear-face"><i class="eyes"></i><i class="snout"></i></div><div class="bear-face panda"><i class="eyes"></i><i class="snout"></i></div><div class="bear-face ice"><i class="eyes"></i><i class="snout"></i></div></div>
+<div class="presentation"><div class="music-sky" aria-hidden="true"><span>♫</span><span>♪</span><span>✧</span><span>♬</span><span>♡</span></div><div class="sticker-float" aria-hidden="true"><i>♫</i><i>♪</i><i>✦</i><i>♬</i></div>
 <header class="header"><div class="wordmark">MUSIC <span>STUDIES</span> / PRESENTATION</div><div class="chapter" id="chapterName">INTRODUCTION</div><div class="headright"><span class="counter" id="counter">01 / 14</span><div class="progress"><span id="progress"></span></div><button class="nav" id="fullscreen" aria-label="Toggle fullscreen">FULL SCREEN</button></div></header>
 <main class="stage" id="stage">
 <section class="slide active" data-title="Introduction"><div class="inner cover"><div><span class="tag">AN INTRODUCTION TO MUSIC</span><h1 class="heading">Music:<br><em>Sound, Culture</em><br>& Expression</h1><p class="intro">An academic exploration of how music is organised, how it has developed across cultures, and why it remains an essential part of human life.</p><div class="keyline">“Music gives form to human experience through sound.”</div><p class="caption" style="margin-top:20px">A visual presentation · Concepts · History · Listening · Discussion</p></div><div class="art"><div class="orbit"></div><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♬</span><div class="record"></div></div></div></section>
@@ -98,7 +165,7 @@ button{font:inherit;cursor:pointer}.presentation{height:100dvh;position:relative
 <div class="track"><span class="trackno">12</span><div><b>Baby</b><small>Justin Bieber ft. Ludacris · Teen pop</small></div><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Baby+Justin+Bieber">LISTEN ↗</a></div>
 </div><p class="caption" style="margin-top:10px">Select a track to find its official music video or recording on YouTube.</p></div></section>
 <section class="slide" data-title="Listening activity"><div class="inner"><div class="eyebrow">11 / GUIDED LISTENING ACTIVITY</div><h2 class="heading">Become a critical <em>listener.</em></h2><p class="intro">Select a track from the playlist and complete this short analysis. The aim is to connect observations with musical evidence.</p><div class="columns" style="margin-top:20px"><article class="panel"><div class="step"><span class="stepno">A</span><div><h3>First impression</h3><p>Describe the mood and explain which musical features create it.</p></div></div><div class="rule"></div><div class="step"><span class="stepno">B</span><div><h3>Musical evidence</h3><p>Identify at least two elements: tempo, rhythm, melody, harmony, timbre or texture.</p></div></div><div class="rule"></div><div class="step"><span class="stepno">C</span><div><h3>Structure</h3><p>Compare two sections. What changes in the arrangement, dynamics or vocal delivery?</p></div></div></article><article class="panel"><div class="smallcaps">YOUR LISTENING NOTES</div><h3>Build an interpretation</h3><p>Use this sentence frame:</p><div class="keyline">“The song creates a ______ mood through its ______ tempo, ______ texture and ______ melodic pattern.”</div><p style="margin-top:13px">Then ask: which detail provides the strongest evidence for your interpretation?</p></article></div></div></section>
-<section class="slide" data-title="Game Arcade" id="game-hub"><div class="inner"><div class="eyebrow">12 / OPTIONAL INTERACTIVE ARCADE</div><h2 class="heading">Choose your <em>game!</em></h2><p class="intro">Pick any mini-game you like. Each one opens on its own slide — play in any order, replay your favourites, or skip the arcade and continue the presentation.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ MUSIC ARCADE ♡</div><div class="arcade-bear-sticker">🐻‍❄️</div><div class="arcade-stats"><span class="arcade-pill">♥ ♥ ♥  3 LIVES</span><span class="arcade-pill">⭐ COLLECT STARS</span><span class="arcade-pill">🎵 PLAY YOUR WAY</span></div><div class="arcade-grid">
+<section class="slide" data-title="Game Arcade" id="game-hub"><div class="inner"><div class="eyebrow">12 / OPTIONAL INTERACTIVE ARCADE</div><h2 class="heading">Choose your <em>game!</em></h2><p class="intro">Pick any mini-game you like. Each one opens on its own slide — play in any order, replay your favourites, or skip the arcade and continue the presentation.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ MUSIC ARCADE ♡</div><div class="bear-trio" aria-label="Three cute bear mascots"><div class="bear-doodle"><i class="ear left"></i><i class="ear right"></i><i class="body"></i><i class="headphone"></i><i class="face"></i><i class="mouth"></i><span class="label">GRIZZ</span></div><div class="bear-doodle panda"><i class="ear left"></i><i class="ear right"></i><i class="body"></i><i class="headphone"></i><i class="face"></i><i class="mouth"></i><span class="label">PANDA</span></div><div class="bear-doodle ice"><i class="ear left"></i><i class="ear right"></i><i class="body"></i><i class="headphone"></i><i class="face"></i><i class="mouth"></i><span class="label">ICE BEAR</span></div></div><div class="arcade-stats"><span class="arcade-pill">♥ ♥ ♥  3 LIVES</span><span class="arcade-pill">⭐ COLLECT STARS</span><span class="arcade-pill">🎵 PLAY YOUR WAY</span></div><div class="arcade-grid">
 <button class="arcade-choice" data-jump="game-melody"><span class="big-icon">🎼</span><strong>Melody Detective</strong><small>Melodic contour, motifs and intervals</small></button>
 <button class="arcade-choice" data-jump="game-rhythm"><span class="big-icon">🥁</span><strong>Rhythm Rush</strong><small>Pulse, tempo, meter and syncopation</small></button>
 <button class="arcade-choice" data-jump="game-instruments"><span class="big-icon">🎻</span><strong>Instrument Quest</strong><small>Families, timbre and sound production</small></button>
@@ -115,9 +182,45 @@ button{font:inherit;cursor:pointer}.presentation{height:100dvh;position:relative
 (function(){
 const slides=[...document.querySelectorAll(".slide")],dots=document.getElementById("dots");let index=0;
 slides.forEach((s,i)=>{const d=document.createElement("button");d.className="dot";d.title="Slide "+(i+1)+": "+s.dataset.title;d.setAttribute("aria-label",d.title);d.onclick=()=>show(i);dots.appendChild(d)});
+
 function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle("active",i===index));[...dots.children].forEach((d,i)=>d.classList.toggle("active",i===index));document.getElementById("counter").textContent=String(index+1).padStart(2,"0")+" / "+slides.length;document.getElementById("progress").style.width=((index+1)/slides.length*100)+"%";document.getElementById("chapterName").textContent=slides[index].dataset.title.toUpperCase();document.getElementById("previous").disabled=index===0;document.getElementById("next").disabled=index===slides.length-1;slides[index].scrollTop=0}
+function jumpTo(id){const target=slides.findIndex(s=>s.id===id);if(target!==-1)show(target)}
 document.getElementById("previous").onclick=()=>show(index-1);document.getElementById("next").onclick=()=>show(index+1);
+document.addEventListener("click",e=>{const jump=e.target.closest("[data-jump]");if(jump){e.preventDefault();jumpTo(jump.dataset.jump)}});
 document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)&&!["BUTTON","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();show(index+1)}if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==="Home")show(0);if(e.key==="End")show(slides.length-1)});
+document.getElementById("fullscreen").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}};
+const gameSets=[{"id":"game-melody","qs":[["What does melodic contour describe?",["The overall shape of a melody’s pitch movement","The loudness of a performance","The speed of the beat","The instruments in an ensemble"],0],["A melody moving from low pitches to high pitches is…",["Descending","Ascending","Static","Syncopated"],1],["A short, recognisable musical idea is a…",["Motif","Meter","Timbre","Rest"],0],["The distance between two pitches is an…",["Interval","Ostinato","Texture","Tempo"],0],["Which term means notes are smoothly connected?",["Staccato","Legato","Accent","Tremolo"],1]]},{"id":"game-rhythm","qs":[["What does BPM stand for?",["Bars per melody","Beats per minute","Bass per measure","Beats per motif"],1],["The regular underlying beat is called the…",["Pulse","Timbre","Harmony","Phrase"],0],["The grouping of strong and weak beats is…",["Meter","Melody","Dynamics","Register"],0],["Emphasising an off-beat is known as…",["Legato","Syncopation","Crescendo","Unison"],1],["A repeated rhythmic pattern is an…",["Ostinato","Interval","Arpeggio","Cadence"],0]]},{"id":"game-instruments","qs":[["Which is a bowed string instrument?",["Violin","Flute","Trumpet","Snare drum"],0],["Which family produces sound through vibrating air in a tube?",["Percussion","Woodwind","Strings","Electronic"],1],["A trumpet belongs to which family?",["Brass","Woodwind","Strings","Keyboard"],0],["A xylophone is generally classified as…",["Percussion","Brass","Woodwind","String"],0],["Which keyboard instrument uses hammers to strike strings?",["Piano","Clarinet","Cello","Oboe"],0]]},{"id":"game-vietnam","qs":[["Which Vietnamese instrument has one string and a flexible pitch-bending rod?",["Đàn bầu","Đàn tranh","Đàn nhị","Sáo trúc"],0],["Đờn ca tài tử is especially associated with…",["Southern Vietnam","Northern mountains","Central Highlands only","The Red River Delta"],0],["Which tradition is known for alternating folk singing in northern Vietnam?",["Quan họ","Cải lương","Nhã nhạc","Chèo"],0],["Which instrument is a bamboo flute?",["Sáo trúc","Đàn đáy","Đàn bầu","Trống cơm"],0],["Nhã nhạc is historically associated with…",["Vietnamese royal court music","Modern electronic dance music","Northern work songs","Contemporary rock"],0]]},{"id":"game-genre","qs":[["Which genre is especially associated with improvisation and swing?",["Jazz","Country","Classical","K-pop"],0],["Hip-hop culture emerged in the 1970s in…",["The Bronx, New York","Vienna","Liverpool","Nashville"],0],["Which genre often features amplified guitars and a strong backbeat?",["Rock","Baroque","Ambient","Gregorian chant"],0],["K-pop is most closely associated with…",["South Korea","Brazil","Jamaica","Ireland"],0],["Country music developed especially strongly in…",["The United States","Japan","Egypt","Norway"],0]]},{"id":"game-composers","qs":[["Who composed the Moonlight Sonata?",["Ludwig van Beethoven","Wolfgang Amadeus Mozart","Johann Sebastian Bach","Frédéric Chopin"],0],["Mozart is strongly associated with which period?",["Classical","Romantic","Impressionist","Minimalist"],0],["Which artist is known as the King of Pop?",["Michael Jackson","Elvis Presley","Ed Sheeran","Bruno Mars"],0],["Which singer-songwriter released the album 1989?",["Taylor Swift","Billie Eilish","Adele","Beyoncé"],0],["Billie Eilish is known for a distinctive approach to…",["Alternative pop","Baroque opera","Traditional court music","Ragtime"],0]]}];
+function initGame(game){
+ const root=document.getElementById(game.id);if(!root)return;
+ const question=root.querySelector("[data-question]"),answers=root.querySelector("[data-answers]"),feedback=root.querySelector("[data-feedback]"),next=root.querySelector("[data-next]"),scoreLabel=root.querySelector("[data-score]"),stage=root.querySelector("[data-stage]"),livesLabel=root.querySelector("[data-lives]"),bar=root.querySelector("[data-progress]");
+ let round=0,score=0,lives=3,locked=false,correctIndex=0;
+ function render(){
+  locked=false;const item=game.qs[round];const opts=item[1].map((label,i)=>({label,correct:i===item[2]}));
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  correctIndex=opts.findIndex(o=>o.correct);question.textContent=item[0];
+  answers.innerHTML=opts.map((o,i)=>'<button type="button" data-answer="'+i+'">'+o.label+'</button>').join("");
+  feedback.textContent="Choose an answer to earn a star!";next.disabled=true;
+  next.textContent=round===game.qs.length-1||lives===0?"SEE RESULTS →":"NEXT LEVEL →";
+  stage.textContent="LEVEL "+(round+1)+" / "+game.qs.length;
+  scoreLabel.textContent="⭐ SCORE: "+score;
+  livesLabel.textContent="♥ ".repeat(lives)+"♡ ".repeat(3-lives)+" "+lives+" LIVES";
+  bar.style.width=(round/game.qs.length*100)+"%";
+  answers.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{
+   if(locked)return;locked=true;const selected=Number(btn.dataset.answer),good=selected===correctIndex;
+   answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===correctIndex)b.classList.add("correct")});
+   if(good){score+=20;feedback.textContent="★ Excellent! +20 points — you got it!"}
+   else{lives=Math.max(0,lives-1);btn.classList.add("wrong");feedback.textContent="Good try! Correct answer: "+opts[correctIndex].label}
+   scoreLabel.textContent="⭐ SCORE: "+score;livesLabel.textContent="♥ ".repeat(lives)+"♡ ".repeat(3-lives)+" "+lives+" LIVES";next.disabled=false;
+  }));
+ }
+ function finish(){bar.style.width="100%";question.textContent=lives===0?"GAME OVER":"CHALLENGE COMPLETE!";answers.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:48px">🏆 ⭐ 🎵</div>';feedback.textContent="Final score: "+score+" / "+(game.qs.length*20)+" points. "+(lives===0?"Restart and try again!":"You are a Music Explorer!");next.disabled=true;next.textContent="COMPLETED";}
+ next.addEventListener("click",()=>{if(!locked)return;if(round<game.qs.length-1&&lives>0){round++;render()}else finish()});
+ root.querySelector("[data-restart]").addEventListener("click",()=>{round=0;score=0;lives=3;render()});
+ render();
+}
+gameSets.forEach(initGame);
+show(0);
+if(e.key==="End")show(slides.length-1)});
 document.getElementById("fullscreen").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}};
 show(0);
 })();
