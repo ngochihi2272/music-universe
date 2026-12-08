@@ -216,6 +216,26 @@ body{font-family:Arial,Helvetica,sans-serif}
 }
 @media(prefers-reduced-motion:reduce){.music-sticker,.music-sky .drifting-note{animation:none!important}}
 
+
+/* Draggable scrapbook stickers and interactive music confetti */
+.music-sticker-dock{pointer-events:none}
+.music-sticker-dock .music-sticker{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;z-index:5}
+.music-sticker-dock .music-sticker:active{cursor:grabbing;scale:1.12;filter:drop-shadow(0 8px 8px #8e6b9b55)}
+.music-sky .drifting-note{pointer-events:none}
+.memory-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 14px;color:#8a6480;font-weight:800;font-size:13px}
+.memory-top .nav{margin-left:auto}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(75px,1fr));gap:12px;max-width:760px;margin:0 auto 16px}
+.memory-card{min-height:108px;border:2px solid #b99acb;border-radius:20px;background:linear-gradient(145deg,#fff,#f8e4f0);box-shadow:0 5px 0 #d6b6d1;display:grid;place-items:center;font-size:42px;cursor:pointer;transition:transform .18s,background .18s;touch-action:manipulation}
+.memory-card:hover{transform:translateY(-4px) rotate(-2deg)}
+.memory-card .memory-back{font-size:28px;color:#986c9c}
+.memory-card.revealed,.memory-card.matched{background:linear-gradient(145deg,#fff,#e7f4f1);border-color:#91b9b0}
+.memory-card.matched{opacity:.72;cursor:default;box-shadow:0 3px 0 #b5d3cb}
+.thank-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.thank-note span{font-size:14px;color:#98768d}
+.thank-burst{position:fixed;z-index:20;pointer-events:none;font-size:clamp(25px,4vw,46px);animation:thankPop 2.4s ease-out forwards}
+@keyframes thankPop{0%{opacity:0;transform:translate(-50%,15px) scale(.4) rotate(-20deg)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--drift)), -75vh) rotate(var(--turn)) scale(1.25)}}
+@media(max-width:600px){.memory-grid{gap:8px}.memory-card{min-height:78px;font-size:32px;border-radius:14px}.memory-top .nav{margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -255,8 +275,9 @@ body{font-family:Arial,Helvetica,sans-serif}
 <button class="arcade-choice" data-jump="game-genre"><span class="big-icon">🎧</span><strong>Genre Detective</strong><small>Recognise styles and musical features</small></button>
 <button class="arcade-choice" data-jump="game-composers"><span class="big-icon">🎹</span><strong>Composer Challenge</strong><small>Meet influential musicians and composers</small></button>
 </div><div class="arcade-bottom"><span class="caption">✨ No compulsory sequence — choose a challenge!</span><button class="arcade-action" data-jump="conclusion">SKIP TO CONCLUSION →</button></div></div></div></section><section class="slide" data-title="Melody Detective" id="game-melody"><div class="inner"><div class="eyebrow">MUSIC ARCADE / MELODY DETECTIVE</div><h2 class="heading">Melody Detective</h2><p class="intro">Discover how musical ideas move, repeat and develop.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ MELODY DETECTIVE ♡</div><div class="arcade-stats"><span class="arcade-pill" data-lives>♥ ♥ ♥  3 LIVES</span><span class="arcade-pill" data-score>⭐ SCORE: 0</span><span class="arcade-pill" data-stage>LEVEL 1 / 5</span></div><div class="arcade-track"><span data-progress></span></div><div class="arcade-question" data-question>What does melodic contour describe?</div><div class="arcade-answers" data-answers><button data-choice="0">The overall shape of a melody’s pitch movement</button><button data-choice="1">The loudness of a performance</button><button data-choice="2">The speed of the beat</button><button data-choice="3">The instruments in an ensemble</button></div><div class="arcade-feedback" data-feedback>Choose your answer to earn a star!</div><div class="arcade-bottom"><button class="arcade-action" data-next disabled>NEXT LEVEL →</button><button class="arcade-action" data-restart>↻ RESTART</button><button class="arcade-action" data-jump="game-hub">GAME MENU</button></div></div></div></section><section class="slide" data-title="Rhythm Rush" id="game-rhythm"><div class="inner"><div class="eyebrow">MUSIC ARCADE / RHYTHM RUSH</div><h2 class="heading">Rhythm Rush</h2><p class="intro">Explore pulse, tempo, meter, subdivision and groove.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ RHYTHM RUSH ♡</div><div class="arcade-stats"><span class="arcade-pill" data-lives>♥ ♥ ♥  3 LIVES</span><span class="arcade-pill" data-score>⭐ SCORE: 0</span><span class="arcade-pill" data-stage>LEVEL 1 / 5</span></div><div class="arcade-track"><span data-progress></span></div><div class="arcade-question" data-question>What does BPM stand for?</div><div class="arcade-answers" data-answers><button data-choice="0">Bars per melody</button><button data-choice="1">Beats per minute</button><button data-choice="2">Bass per measure</button><button data-choice="3">Beats per motif</button></div><div class="arcade-feedback" data-feedback>Choose your answer to earn a star!</div><div class="arcade-bottom"><button class="arcade-action" data-next disabled>NEXT LEVEL →</button><button class="arcade-action" data-restart>↻ RESTART</button><button class="arcade-action" data-jump="game-hub">GAME MENU</button></div></div></div></section><section class="slide" data-title="Instrument Quest" id="game-instruments"><div class="inner"><div class="eyebrow">MUSIC ARCADE / INSTRUMENT QUEST</div><h2 class="heading">Instrument Quest</h2><p class="intro">Classify instruments by how they produce sound.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ INSTRUMENT QUEST ♡</div><div class="arcade-stats"><span class="arcade-pill" data-lives>♥ ♥ ♥  3 LIVES</span><span class="arcade-pill" data-score>⭐ SCORE: 0</span><span class="arcade-pill" data-stage>LEVEL 1 / 5</span></div><div class="arcade-track"><span data-progress></span></div><div class="arcade-question" data-question>Which is a bowed string instrument?</div><div class="arcade-answers" data-answers><button data-choice="0">Violin</button><button data-choice="1">Flute</button><button data-choice="2">Trumpet</button><button data-choice="3">Snare drum</button></div><div class="arcade-feedback" data-feedback>Choose your answer to earn a star!</div><div class="arcade-bottom"><button class="arcade-action" data-next disabled>NEXT LEVEL →</button><button class="arcade-action" data-restart>↻ RESTART</button><button class="arcade-action" data-jump="game-hub">GAME MENU</button></div></div></div></section><section class="slide" data-title="Vietnam Music Quest" id="game-vietnam"><div class="inner"><div class="eyebrow">MUSIC ARCADE / VIETNAM MUSIC QUEST</div><h2 class="heading">Vietnam Music Quest</h2><p class="intro">Explore the sounds and traditions of Vietnamese musical heritage.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ VIETNAM MUSIC QUEST ♡</div><div class="arcade-stats"><span class="arcade-pill" data-lives>♥ ♥ ♥  3 LIVES</span><span class="arcade-pill" data-score>⭐ SCORE: 0</span><span class="arcade-pill" data-stage>LEVEL 1 / 5</span></div><div class="arcade-track"><span data-progress></span></div><div class="arcade-question" data-question>Which Vietnamese instrument has one string and a flexible pitch-bending rod?</div><div class="arcade-answers" data-answers><button data-choice="0">Đàn bầu</button><button data-choice="1">Đàn tranh</button><button data-choice="2">Đàn nhị</button><button data-choice="3">Sáo trúc</button></div><div class="arcade-feedback" data-feedback>Choose your answer to earn a star!</div><div class="arcade-bottom"><button class="arcade-action" data-next disabled>NEXT LEVEL →</button><button class="arcade-action" data-restart>↻ RESTART</button><button class="arcade-action" data-jump="game-hub">GAME MENU</button></div></div></div></section><section class="slide" data-title="Genre Detective" id="game-genre"><div class="inner"><div class="eyebrow">MUSIC ARCADE / GENRE DETECTIVE</div><h2 class="heading">Genre Detective</h2><p class="intro">Match musical genres with their histories and characteristics.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ GENRE DETECTIVE ♡</div><div class="arcade-stats"><span class="arcade-pill" data-lives>♥ ♥ ♥  3 LIVES</span><span class="arcade-pill" data-score>⭐ SCORE: 0</span><span class="arcade-pill" data-stage>LEVEL 1 / 5</span></div><div class="arcade-track"><span data-progress></span></div><div class="arcade-question" data-question>Which genre is especially associated with improvisation and swing?</div><div class="arcade-answers" data-answers><button data-choice="0">Jazz</button><button data-choice="1">Country</button><button data-choice="2">Classical</button><button data-choice="3">K-pop</button></div><div class="arcade-feedback" data-feedback>Choose your answer to earn a star!</div><div class="arcade-bottom"><button class="arcade-action" data-next disabled>NEXT LEVEL →</button><button class="arcade-action" data-restart>↻ RESTART</button><button class="arcade-action" data-jump="game-hub">GAME MENU</button></div></div></div></section><section class="slide" data-title="Composer Challenge" id="game-composers"><div class="inner"><div class="eyebrow">MUSIC ARCADE / COMPOSER CHALLENGE</div><h2 class="heading">Composer Challenge</h2><p class="intro">Identify influential composers, performers and their contributions.</p><div class="arcade-shell" style="margin-top:38px"><div class="arcade-title">♡ COMPOSER CHALLENGE ♡</div><div class="arcade-stats"><span class="arcade-pill" data-lives>♥ ♥ ♥  3 LIVES</span><span class="arcade-pill" data-score>⭐ SCORE: 0</span><span class="arcade-pill" data-stage>LEVEL 1 / 5</span></div><div class="arcade-track"><span data-progress></span></div><div class="arcade-question" data-question>Who composed the Moonlight Sonata?</div><div class="arcade-answers" data-answers><button data-choice="0">Ludwig van Beethoven</button><button data-choice="1">Wolfgang Amadeus Mozart</button><button data-choice="2">Johann Sebastian Bach</button><button data-choice="3">Frédéric Chopin</button></div><div class="arcade-feedback" data-feedback>Choose your answer to earn a star!</div><div class="arcade-bottom"><button class="arcade-action" data-next disabled>NEXT LEVEL →</button><button class="arcade-action" data-restart>↻ RESTART</button><button class="arcade-action" data-jump="game-hub">GAME MENU</button></div></div></div></section>
+<section class="slide" data-title="Sticker Match" id="game-memory"><div class="inner"><div class="eyebrow">MUSIC ARCADE / BONUS GAME</div><h2 class="heading">Sticker <em>Match!</em></h2><p class="intro">Flip two cards at a time. Find all matching music stickers with as few moves as possible.</p><div class="memory-top"><span id="memoryMoves">MOVES: 0</span><span id="memoryPairs">PAIRS: 0 / 6</span><button class="nav" id="memoryRestart" type="button">SHUFFLE & RESTART</button></div><div class="memory-grid" id="memoryGrid" aria-label="Music sticker matching game"></div><p class="note-box" id="memoryMessage" aria-live="polite">Find the matching pairs: instruments, music objects and symbols!</p></div></section>
 <section class="slide" data-title="Conclusion" id="conclusion"><div class="inner"><div class="eyebrow">13 / CONCLUSION</div><h2 class="heading">Music is a universal<br><em>human practice.</em></h2><p class="intro">Music combines organised sound with cultural meaning. Its elements give it structure; its histories reveal human creativity; and its many social roles make it an important part of individual and collective life.</p><div class="three" style="margin-top:22px"><article class="panel"><h3>Structure</h3><p>Musical elements work together to shape what we hear.</p></article><article class="panel"><h3>Culture</h3><p>Music reflects the experiences and identities of communities.</p></article><article class="panel"><h3>Connection</h3><p>Listening and music-making create opportunities for expression and shared experience.</p></article></div><div class="keyline">The more carefully we listen, the more we can discover in music.</div></div></section>
-<section class="slide" data-title="References"><div class="inner"><div class="eyebrow">14 / REFERENCES & FURTHER READING</div><h2 class="heading">Explore the subject <em>further.</em></h2><p class="intro">These reference points provide starting places for further study of music, culture, history and listening.</p><div class="columns" style="margin-top:20px"><article class="panel"><h3>Music & culture</h3><p>UNESCO — Intangible Cultural Heritage and traditional music practices.</p><p style="margin-top:10px">Encyclopaedia Britannica — Overview articles on music history, musical instruments and genres.</p></article><article class="panel"><h3>Music & the mind</h3><p>National Endowment for the Arts — Research and publications on arts participation and well-being.</p><p style="margin-top:10px">American Psychological Association — Research discussions on music, emotion and behaviour.</p></article></div><div class="note-box" style="margin-top:18px"><b>Closing question for discussion:</b> Is music universal because people share the same musical experiences, or because every culture has developed its own ways of making meaning through sound?</div><h2 class="heading" style="font-size:clamp(34px,4vw,48px);margin-top:22px">Thank you <em>for listening.</em></h2></div></section>
+<section class="slide" data-title="References"><div class="inner"><div class="eyebrow">14 / REFERENCES & FURTHER READING</div><h2 class="heading">Explore the subject <em>further.</em></h2><p class="intro">These reference points provide starting places for further study of music, culture, history and listening.</p><div class="columns" style="margin-top:20px"><article class="panel"><h3>Music & culture</h3><p>UNESCO — Intangible Cultural Heritage and traditional music practices.</p><p style="margin-top:10px">Encyclopaedia Britannica — Overview articles on music history, musical instruments and genres.</p></article><article class="panel"><h3>Music & the mind</h3><p>National Endowment for the Arts — Research and publications on arts participation and well-being.</p><p style="margin-top:10px">American Psychological Association — Research discussions on music, emotion and behaviour.</p></article></div><div class="note-box" style="margin-top:18px"><b>Closing question for discussion:</b> Is music universal because people share the same musical experiences, or because every culture has developed its own ways of making meaning through sound?</div><h2 class="heading" style="font-size:clamp(34px,4vw,48px);margin-top:22px">Thank you <em>for listening.</em></h2></div><div class="thank-note"><button class="nav next" id="thankNotes" type="button">MAKE IT RAIN MUSIC NOTES ✨</button><span id="thankMessage" aria-live="polite">A little music magic to say thank you.</span></div></section>
 </main>
 <footer class="footer"><button class="nav" id="previous">← PREVIOUS</button><div class="dots" id="dots" aria-label="Slide navigation"></div><button class="nav next" id="next">NEXT →</button></footer>
 </div>
@@ -278,6 +299,75 @@ if(sky){
   sky.appendChild(note);
  });
 }
+
+/* Drag stickers with mouse or touch; keep them inside the presentation frame. */
+document.querySelectorAll(".music-sticker-dock .music-sticker").forEach(sticker=>{
+ let dragging=false,startX=0,startY=0,baseX=0,baseY=0;
+ sticker.addEventListener("pointerdown",e=>{
+  dragging=true;sticker.setPointerCapture(e.pointerId);
+  const r=sticker.getBoundingClientRect();startX=e.clientX;startY=e.clientY;
+  baseX=r.left;baseY=r.top;sticker.style.position="fixed";sticker.style.left=baseX+"px";sticker.style.top=baseY+"px";sticker.style.right="auto";sticker.style.bottom="auto";
+ });
+ sticker.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const w=sticker.offsetWidth,h=sticker.offsetHeight;
+  const x=Math.max(4,Math.min(innerWidth-w-4,baseX+e.clientX-startX));
+  const y=Math.max(54,Math.min(innerHeight-h-66,baseY+e.clientY-startY));
+  sticker.style.left=x+"px";sticker.style.top=y+"px";
+ });
+ const stop=()=>{dragging=false};sticker.addEventListener("pointerup",stop);sticker.addEventListener("pointercancel",stop);
+});
+/* Interactive image-style memory matching game, using original sticker illustrations. */
+(function(){
+ const grid=document.getElementById("memoryGrid");if(!grid)return;
+ const symbols=["🎧","💿","🎹","🎸","🎼","📼"];
+ let deck=[],first=null,lock=false,moves=0,pairs=0;
+ const movesEl=document.getElementById("memoryMoves"),pairsEl=document.getElementById("memoryPairs"),message=document.getElementById("memoryMessage");
+ function setup(){
+  deck=[...symbols,...symbols].map((symbol,index)=>({symbol,id:index,matched:false,shown:false}));
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  first=null;lock=false;moves=0;pairs=0;movesEl.textContent="MOVES: 0";pairsEl.textContent="PAIRS: 0 / 6";message.textContent="Find the matching pairs: instruments, music objects and symbols!";
+  grid.innerHTML="";
+  deck.forEach((card,index)=>{
+   const button=document.createElement("button");button.type="button";button.className="memory-card";button.setAttribute("aria-label","Hidden music sticker card");
+   button.innerHTML='<span class="memory-back">♫</span>';
+   button.addEventListener("click",()=>flip(index,button));grid.appendChild(button);
+  });
+ }
+ function flip(index,button){
+  const card=deck[index];if(lock||card.shown||card.matched)return;
+  card.shown=true;button.classList.add("revealed");button.textContent=card.symbol;button.setAttribute("aria-label",card.symbol);
+  if(first===null){first={index,button};return}
+  moves++;movesEl.textContent="MOVES: "+moves;
+  const previous=first;first=null;
+  if(deck[previous.index].symbol===card.symbol){
+   deck[previous.index].matched=true;card.matched=true;previous.button.classList.add("matched");button.classList.add("matched");
+   pairs++;pairsEl.textContent="PAIRS: "+pairs+" / 6";
+   message.textContent=pairs===6?"ALL PAIRS FOUND! You have a great eye for music stickers. ✨":"A match! Keep going!";
+   if(pairs===6)message.textContent+=" Completed in "+moves+" moves.";
+  }else{
+   lock=true;message.textContent="Not a pair yet — try another combination!";
+   setTimeout(()=>{
+    [previous, {index,button}].forEach(item=>{deck[item.index].shown=false;item.button.classList.remove("revealed");item.button.innerHTML='<span class="memory-back">♫</span>';item.button.setAttribute("aria-label","Hidden music sticker card")});
+    lock=false;
+   },850);
+  }
+ }
+ document.getElementById("memoryRestart").addEventListener("click",setup);setup();
+})();
+const thankButton=document.getElementById("thankNotes");
+if(thankButton)thankButton.addEventListener("click",()=>{
+ const symbols=["♪","♫","♬","✧","⭐","♡","🎵","🎶"];
+ for(let i=0;i<34;i++){
+  const note=document.createElement("span");note.className="thank-burst";note.textContent=symbols[i%symbols.length];
+  note.style.left=(4+Math.random()*92)+"vw";note.style.top=(65+Math.random()*30)+"vh";
+  note.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
+  note.style.setProperty("--turn",((Math.random()-.5)*100)+"deg");
+  document.body.appendChild(note);setTimeout(()=>note.remove(),2500);
+ }
+ const msg=document.getElementById("thankMessage");if(msg)msg.textContent="Thank you for sharing this musical journey! ♡";
+});
+
 const slides=Array.from(document.querySelectorAll(".slide"));
 const dots=document.getElementById("dots");
 let current=0;
