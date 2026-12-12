@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Lab · Interactive Learning</title>
+<style>
+:root{--pink:#f5a9c8;--rose:#b84f7d;--ink:#302633;--muted:#766875;--paper:#fffafd;--line:#f1d6e2;--silver:#eef0f4;--good:#287a58;--bad:#a83e55}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 "Trebuchet MS",Arial,sans-serif;background:radial-gradient(circle at 10% 8%,#ffe4ef 0 8%,transparent 28%),radial-gradient(circle at 90% 20%,#f0eaff 0 7%,transparent 25%),#fff8fb}
+header{padding:42px 20px 28px;text-align:center;background:linear-gradient(120deg,#ffe4efdd,#fff 55%,#f0eafa);border-bottom:1px solid var(--line)}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-size:.75rem;font-weight:800}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:12px 0;color:#9f426b}header p{max-width:650px;margin:12px auto;color:var(--muted)}
+main{max-width:920px;margin:30px auto;padding:0 18px 60px}.intro{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.pill{background:white;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:.85rem;color:#82536a}
+section{background:#ffffffed;border:1px solid var(--line);border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #a54f7510}
+h2{margin:0 0 5px;color:#9f426b;font-size:1.35rem}.meta{font-size:.85rem;color:var(--muted);margin:0 0 18px}.question{font-weight:700;margin:14px 0 10px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+button,select{font:inherit}button.option{background:#fff9fc;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);transition:.15s}
+button.option:hover{border-color:var(--pink);transform:translateY(-1px)}button.option:focus-visible,select:focus-visible{outline:3px solid #f5a9c8}
+button.option.selected{border:2px solid var(--rose);background:#fff0f6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button.check{border:0;background:#b84f7d;color:white;border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer}button.reset{background:#f4edf1;color:#604d59;border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer}
+.feedback{min-height:30px;margin:12px 0 0;font-weight:700}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.hint{color:var(--muted);font-size:.9rem;margin-top:5px}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:12px 0}.matchrow label{font-weight:700}.matchrow select{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+@media(max-width:560px){section{padding:18px}.matchrow{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">Music Universe · Learning companion</div><h1>Music Lab ♫</h1><p>Explore how music shapes our lives, then test what you know. Choose an answer, check your thinking, and use the hints to learn from mistakes.</p></header>
+<main>
+<div class="intro"><span class="pill">Goal 1 · Explain music and its benefits</span><span class="pill">Goal 2 · Recognise music genres</span><span class="pill">Instant feedback</span></div>
+<section id="q1">
+<h2>01 · What does music do?</h2><p class="meta">Multiple choice · Learning objective 1</p>
+<div class="question">Which statement best describes music?</div>
+<div class="options" data-group="definition">
+<button class="option" data-value="a">A. A collection of sounds organised through elements such as rhythm and melody.</button>
+<button class="option" data-value="b">B. Any sound made by machines.</button>
+<button class="option" data-value="c">C. Words that are always spoken, never sung.</button>
+</div><div class="actions"><button class="check" data-check="definition" data-answer="a">Check answer</button><button class="reset" data-reset="definition">Try again</button></div>
+<div class="feedback" id="fb-definition" aria-live="polite"></div><div class="hint" id="hint-definition"></div>
+</section>
+<section id="q2">
+<h2>02 · Music in everyday life</h2><p class="meta">Select all correct answers · Learning objective 1</p>
+<div class="question">Which are possible benefits of listening to music?</div>
+<div class="options" data-group="benefits">
+<button class="option" data-value="a">A. It can help people relax and manage emotions.</button>
+<button class="option" data-value="b">B. It can support memory and concentration in some situations.</button>
+<button class="option" data-value="c">C. It guarantees that everyone will get better grades.</button>
+<button class="option" data-value="d">D. It can bring people together through shared experiences.</button>
+</div><div class="hint">Tip: More than one answer is correct. Select every benefit that is reasonable.</div>
+<div class="actions"><button class="check" data-check="benefits" data-answer="a,b,d">Check answers</button><button class="reset" data-reset="benefits">Try again</button></div>
+<div class="feedback" id="fb-benefits" aria-live="polite"></div><div class="hint" id="hint-benefits"></div>
+</section>
+<section id="q3">
+<h2>03 · Match the music genre</h2><p class="meta">Choose the genre that best matches each description · Learning objective 2</p>
+<div class="matchrow"><label for="m1">1. Classical</label><select id="m1"><option value="">Choose a description…</option><option value="a">Often features orchestras and works by composers.</option><option value="b">A style built around improvisation and swing rhythms.</option><option value="c">Usually centres on rhymed, rhythmically spoken vocals.</option></select></div>
+<div class="matchrow"><label for="m2">2. Jazz</label><select id="m2"><option value="">Choose a description…</option><option value="a">Often features orchestras and works by composers.</option><option value="b">A style built around improvisation and swing rhythms.</option><option value="c">Usually centres on rhymed, rhythmically spoken vocals.</option></select></div>
+<div class="matchrow"><label for="m3">3. Hip-hop</label><select id="m3"><option value="">Choose a description…</option><option value="a">Often features orchestras and works by composers.</option><option value="b">A style built around improvisation and swing rhythms.</option><option value="c">Usually centres on rhymed, rhythmically spoken vocals.</option></select></div>
+<div class="actions"><button class="check" id="check-match">Check matches</button><button class="reset" id="reset-match">Try again</button></div>
+<div class="feedback" id="fb-match" aria-live="polite"></div><div class="hint" id="hint-match"></div>
+</section>
+<section id="q4">
+<h2>04 · Pop or Rock?</h2><p class="meta">Quick check · Learning objective 2</p>
+<div class="question">Which description is most closely associated with Rock music?</div>
+<div class="options" data-group="rock">
+<button class="option" data-value="a">A. A strong beat often driven by electric guitars, bass and drums.</button>
+<button class="option" data-value="b">B. Music written only for a large classical orchestra.</button>
+<button class="option" data-value="c">C. Music that must be performed without instruments.</button>
+</div><div class="actions"><button class="check" data-check="rock" data-answer="a">Check answer</button><button class="reset" data-reset="rock">Try again</button></div>
+<div class="feedback" id="fb-rock" aria-live="polite"></div><div class="hint" id="hint-rock"></div>
+</section>
+<footer>Keep exploring · Listen closely · Learn something new ♡</footer>
+</main>
+<script>
+const chosen={};
+document.querySelectorAll('.options').forEach(group=>{group.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{const key=group.dataset.group;if(key==='benefits'){chosen[key]??=new Set();chosen[key].has(btn.dataset.value)?chosen[key].delete(btn.dataset.value):chosen[key].add(btn.dataset.value);btn.classList.toggle('selected')}else{chosen[key]=btn.dataset.value;group.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===btn))}document.getElementById('fb-'+key).textContent='';document.getElementById('fb-'+key).className='feedback'}))});
+const hints={definition:'Think about how melody, rhythm and harmony organise sounds into music.',benefits:'Relaxation, support for focus and social connection are possible benefits; music does not guarantee academic results.',rock:'Listen for the characteristic role of electric guitars, bass and drums.'};
+document.querySelectorAll('[data-check]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.check;const fb=document.getElementById('fb-'+key);const selected=key==='benefits'?[...(chosen[key]||[])].sort().join(','):chosen[key];if(!selected){fb.textContent='Choose an answer before checking. Read the question again, then try.';fb.className='feedback bad';document.getElementById('hint-'+key).textContent=hints[key];return}const correct=selected===btn.dataset.answer;fb.textContent=correct?'Correct! You have identified the key idea.':'Not quite yet. Compare your choice with the hint and try again.';fb.className='feedback '+(correct?'good':'bad');document.getElementById('hint-'+key).textContent=correct?(key==='definition'?'Music combines organised sounds and expressive elements.':key==='benefits'?'Music may support wellbeing, focus in some contexts and social connection.':'Rock is commonly associated with amplified guitars and a strong rhythm section.'):hints[key]}));
+document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.reset;delete chosen[key];document.querySelectorAll('[data-group="'+key+'"] .option').forEach(x=>x.classList.remove('selected'));document.getElementById('fb-'+key).textContent='';document.getElementById('fb-'+key).className='feedback';document.getElementById('hint-'+key).textContent=''}));
+const matchAnswers={m1:'a',m2:'b',m3:'c'};document.getElementById('check-match').addEventListener('click',()=>{const vals=Object.keys(matchAnswers).map(k=>document.getElementById(k).value);const fb=document.getElementById('fb-match');const hint=document.getElementById('hint-match');if(vals.some(v=>!v)){fb.textContent='One or more matches are blank. Complete all three, then check again.';fb.className='feedback bad';hint.textContent='Classical: orchestras and composers. Jazz: improvisation and swing. Hip-hop: rhythmic spoken vocals.';return}const score=vals.filter((v,i)=>v===matchAnswers[Object.keys(matchAnswers)[i]]).length;fb.textContent=score===3?'Perfect match! All three genres are correct.':score+' of 3 correct. Review the descriptions and change the mismatched choices.';fb.className='feedback '+(score===3?'good':'bad');hint.textContent='Classical → orchestras and composers; Jazz → improvisation and swing; Hip-hop → rhymed, rhythmically spoken vocals.'});
+document.getElementById('reset-match').addEventListener('click',()=>{Object.keys(matchAnswers).forEach(k=>document.getElementById(k).value='');document.getElementById('fb-match').textContent='';document.getElementById('fb-match').className='feedback';document.getElementById('hint-match').textContent=''});
+</script>
+</body></html>
