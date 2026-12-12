@@ -66,6 +66,16 @@ button.reset:hover{transform:translateY(-2px) rotate(1deg)}
 footer{padding:26px 12px;font-weight:700;color:#a45b7e}
 @media(max-width:560px){.sticker:nth-child(1){left:1%;top:16%}.sticker:nth-child(2){right:1%;top:12%}section{padding:19px}}
 
+
+/* Bigger, busier music-party atmosphere */
+.music-floater{position:fixed;z-index:6;pointer-events:none;left:var(--x);top:var(--y);font-size:var(--size);opacity:.72;filter:drop-shadow(0 7px 8px #b65b8b30);animation:musicBounce var(--speed) ease-in-out var(--delay) infinite alternate}
+@keyframes musicBounce{0%{transform:translate3d(0,0,0) rotate(-18deg) scale(.86)}45%{transform:translate3d(var(--sway),-32px,0) rotate(17deg) scale(1.12)}100%{transform:translate3d(calc(var(--sway)*-1),18px,0) rotate(-12deg) scale(.95)}}
+.firework-piece{position:fixed;z-index:99;left:var(--sx);top:var(--sy);pointer-events:none;font-size:var(--fs);line-height:1;animation:fireworkBlast var(--time) cubic-bezier(.12,.65,.2,1) forwards;filter:drop-shadow(0 3px 5px #b84f7d55)}
+@keyframes fireworkBlast{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--scale)) rotate(var(--spin))}}
+.firework-ring{position:fixed;z-index:98;left:var(--sx);top:var(--sy);width:18px;height:18px;border:4px solid #f4a8ca;border-radius:50%;pointer-events:none;animation:ringPop .85s ease-out forwards}
+@keyframes ringPop{to{width:340px;height:340px;opacity:0;border-width:1px;transform:translate(-50%,-50%)}}
+button.option:active{transform:scale(.97) rotate(.5deg)}
+@media(prefers-reduced-motion:reduce){.music-floater,.firework-piece,.firework-ring{animation:none!important}}
 </style>
 </head>
 <body>
@@ -126,18 +136,43 @@ document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('cli
 const matchAnswers={m1:'a',m2:'b',m3:'c'};document.getElementById('check-match').addEventListener('click',()=>{const vals=Object.keys(matchAnswers).map(k=>document.getElementById(k).value);const fb=document.getElementById('fb-match');const hint=document.getElementById('hint-match');if(vals.some(v=>!v)){fb.textContent='One or more matches are blank. Complete all three, then check again.';fb.className='feedback bad';hint.textContent='Classical: orchestras and composers. Jazz: improvisation and swing. Hip-hop: rhythmic spoken vocals.';return}const score=vals.filter((v,i)=>v===matchAnswers[Object.keys(matchAnswers)[i]]).length;fb.textContent=score===3?'Perfect match! All three genres are correct.':score+' of 3 correct. Review the descriptions and change the mismatched choices.';fb.className='feedback '+(score===3?'good':'bad');hint.textContent='Classical → orchestras and composers; Jazz → improvisation and swing; Hip-hop → rhymed, rhythmically spoken vocals.'});
 document.getElementById('reset-match').addEventListener('click',()=>{Object.keys(matchAnswers).forEach(k=>document.getElementById(k).value='');document.getElementById('fb-match').textContent='';document.getElementById('fb-match').className='feedback';document.getElementById('hint-match').textContent=''});
 
-/* Tiny celebration burst for correct answers */
+/* A whole music-note firework when learners get it right */
 function celebrate(target){
- const rect=target.getBoundingClientRect();
- const symbols=['✨','♫','🎀','💖','⭐'];
- for(let i=0;i<9;i++){
-  const s=document.createElement('span');s.className='sparkle';s.textContent=symbols[i%symbols.length];
-  s.style.left=(rect.left+rect.width*(.2+Math.random()*.6))+'px';
-  s.style.top=(rect.top+rect.height*.45)+'px';
-  s.style.setProperty('--dx',(Math.random()*120-60)+'px');
-  document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+ const r=target.getBoundingClientRect();
+ const sx=Math.max(30,Math.min(innerWidth-30,r.left+r.width/2));
+ const sy=Math.max(70,Math.min(innerHeight-50,r.top+r.height/2));
+ const ring=document.createElement('i');ring.className='firework-ring';
+ ring.style.setProperty('--sx',sx+'px');ring.style.setProperty('--sy',sy+'px');
+ document.body.appendChild(ring);setTimeout(()=>ring.remove(),900);
+ const symbols=['♫','♪','♬','♩','✨','💖','🎀','⭐','✦','💿','🎵'];
+ for(let i=0;i<64;i++){
+  const p=document.createElement('span');p.className='firework-piece';p.textContent=symbols[i%symbols.length];
+  const angle=(Math.PI*2*i/64)+(Math.random()-.5)*.22;
+  const distance=130+Math.random()*260;
+  p.style.setProperty('--sx',sx+'px');p.style.setProperty('--sy',sy+'px');
+  p.style.setProperty('--dx',Math.cos(angle)*distance+'px');
+  p.style.setProperty('--dy',Math.sin(angle)*distance+'px');
+  p.style.setProperty('--fs',(18+Math.random()*28)+'px');
+  p.style.setProperty('--time',(1.05+Math.random()*.7)+'s');
+  p.style.setProperty('--scale',(0.8+Math.random()*1.6));
+  p.style.setProperty('--spin',(Math.random()*500-250)+'deg');
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1900);
  }
 }
+/* Lots of floating stickers drift across the screen without blocking clicks */
+(function addMusicCrowd(){
+ const stickers=['♫','♪','♬','🎧','🎀','💿','🎵','🎹','⭐','💗','✨','🪩','🎼','🫧'];
+ for(let i=0;i<30;i++){
+  const s=document.createElement('span');s.className='music-floater';s.textContent=stickers[i%stickers.length];
+  s.style.setProperty('--x',(2+Math.random()*94)+'vw');
+  s.style.setProperty('--y',(5+Math.random()*88)+'vh');
+  s.style.setProperty('--size',(20+Math.random()*30)+'px');
+  s.style.setProperty('--speed',(2.2+Math.random()*4)+'s');
+  s.style.setProperty('--delay',(-Math.random()*6)+'s');
+  s.style.setProperty('--sway',(Math.random()*70-35)+'px');
+  document.body.appendChild(s);
+ }
+})();
 document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{if(document.getElementById('fb-'+b.dataset.check).classList.contains('good'))celebrate(b)}));
 document.getElementById('check-match').addEventListener('click',()=>{if(document.getElementById('fb-match').classList.contains('good'))celebrate(document.getElementById('check-match'))});
 </script>
