@@ -20,10 +20,59 @@ button.option.selected{border:2px solid var(--rose);background:#fff0f6}
 .matchrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:12px 0}.matchrow label{font-weight:700}.matchrow select{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
 @media(max-width:560px){section{padding:18px}.matchrow{grid-template-columns:1fr;gap:4px}}
+
+/* playful Music Playground upgrade */
+body{overflow-x:hidden;background:radial-gradient(circle at 8% 12%,#ffd8e9 0 2px,transparent 3px),radial-gradient(circle at 92% 34%,#e7dfff 0 3px,transparent 4px),radial-gradient(circle at 75% 85%,#ffe8a9 0 2px,transparent 3px),linear-gradient(135deg,#fff5fa,#fff 48%,#f7f1ff);background-size:38px 38px,54px 54px,47px 47px,auto}
+header{position:relative;overflow:hidden;padding:54px 20px 42px;background:linear-gradient(125deg,#ffdce9,#fff8fc 48%,#e9e4ff);box-shadow:0 12px 35px #c96b9615}
+header:before,header:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+header:before{width:180px;height:180px;background:#fff8;left:-55px;top:-70px}
+header:after{width:220px;height:220px;background:#f5c5df55;right:-75px;bottom:-125px}
+h1{letter-spacing:-.045em;text-shadow:3px 4px 0 #fff,0 8px 22px #c96b9630}
+header p{font-size:1.04rem}
+main{position:relative;z-index:1}
+.intro{justify-content:center;gap:10px}
+.pill{box-shadow:0 5px 14px #bd6d9014;font-weight:700}
+section{position:relative;overflow:hidden;border:2px solid #f7dce8;border-radius:27px;padding:26px;background:linear-gradient(145deg,#fff 0%,#fffafd 70%,#fff4f9 100%);box-shadow:0 15px 32px #a54f7514,0 3px 0 #fbe5ef;transition:transform .22s,box-shadow .22s}
+section:hover{transform:translateY(-3px);box-shadow:0 19px 38px #a54f7522,0 4px 0 #f7d6e6}
+section:after{content:"♫";position:absolute;right:18px;top:8px;font-size:2.7rem;color:#f9d9e8;transform:rotate(12deg);pointer-events:none}
+section h2{display:flex;align-items:center;gap:9px}
+.meta{font-weight:700;letter-spacing:.02em}
+button.option{position:relative;min-height:68px;border:2px solid #f3dce6;border-radius:17px;background:linear-gradient(145deg,#fff,#fff7fb);box-shadow:0 4px 0 #f8e8ef;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+button.option:before{content:"♪";display:inline-grid;place-items:center;width:27px;height:27px;margin-right:8px;border-radius:9px;background:#ffe5f0;color:#a64d76;font-weight:900}
+button.option:hover{border-color:#ed9fc1;transform:translateY(-4px) rotate(-.4deg);box-shadow:0 8px 0 #f6dce8}
+button.option.selected{border:2px solid #c45c8b;background:linear-gradient(135deg,#fff0f7,#f8f1ff);box-shadow:0 4px 0 #e8c4d8;transform:scale(1.015)}
+button.check,button.reset{transition:transform .18s,filter .18s,box-shadow .18s}
+button.check{background:linear-gradient(135deg,#c85e91,#a94c83);box-shadow:0 5px 0 #873b68,0 9px 18px #b84f7d25;padding:11px 21px}
+button.check:hover{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.06);box-shadow:0 8px 0 #873b68,0 13px 22px #b84f7d30}
+button.check:active,button.reset:active{transform:translateY(2px)}
+button.reset{background:linear-gradient(135deg,#f8edf4,#f0ebfa);box-shadow:0 4px 0 #e7d9e7}
+button.reset:hover{transform:translateY(-2px) rotate(1deg)}
+.feedback{border-radius:14px;padding:0 12px;transition:all .2s}
+.feedback.good,.feedback.bad{padding:10px 12px;margin-top:14px}
+.feedback.good{background:#eaf8f0;border:1px solid #ccebd9}
+.feedback.bad{background:#fff0f2;border:1px solid #f4d0d8}
+.matchrow{padding:10px 12px;border-radius:16px;background:#fff6fa;border:1px dashed #efc8d9}
+.matchrow select{border:2px solid #f0d7e3;cursor:pointer}
+.floating-stickers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sticker{position:absolute;display:grid;place-items:center;filter:drop-shadow(0 5px 5px #b95e8b22);animation:floaty 4.8s ease-in-out infinite;user-select:none}
+.sticker:nth-child(1){left:5%;top:28%;font-size:2.4rem;animation-delay:-1s}
+.sticker:nth-child(2){right:7%;top:18%;font-size:2.8rem;animation-delay:-2.2s}
+.sticker:nth-child(3){left:13%;top:76%;font-size:2rem;animation-delay:-.6s}
+.sticker:nth-child(4){right:12%;top:72%;font-size:2.3rem;animation-delay:-3s}
+.sticker:nth-child(5){left:48%;top:9%;font-size:1.7rem;animation-delay:-1.8s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-15px) rotate(9deg)}}
+.sparkle{position:fixed;z-index:20;pointer-events:none;font-size:22px;animation:pop .85s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) rotate(35deg) scale(1.3)}}
+footer{padding:26px 12px;font-weight:700;color:#a45b7e}
+@media(max-width:560px){.sticker:nth-child(1){left:1%;top:16%}.sticker:nth-child(2){right:1%;top:12%}section{padding:19px}}
+
 </style>
 </head>
 <body>
-<header><div class="kicker">Music Universe · Learning companion</div><h1>Music Lab ♫</h1><p>Explore how music shapes our lives, then test what you know. Choose an answer, check your thinking, and use the hints to learn from mistakes.</p></header>
+<div class="floating-stickers" aria-hidden="true">
+ <span class="sticker">🎧</span><span class="sticker">🎀</span><span class="sticker">💿</span><span class="sticker">🎹</span><span class="sticker">♫</span>
+</div>
+<header><div class="kicker">✦ Music Universe · Learning playground ✦</div><h1>Music Lab ♫</h1><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px"><span class="pill">🎧 Play</span><span class="pill">✨ Explore</span><span class="pill">🎀 Discover</span></div><p>Explore how music shapes our lives, then test what you know. Choose an answer, check your thinking, and use the hints to learn from mistakes.</p></header>
 <main>
 <div class="intro"><span class="pill">Goal 1 · Explain music and its benefits</span><span class="pill">Goal 2 · Recognise music genres</span><span class="pill">Instant feedback</span></div>
 <section id="q1">
@@ -66,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
 </div><div class="actions"><button class="check" data-check="rock" data-answer="a">Check answer</button><button class="reset" data-reset="rock">Try again</button></div>
 <div class="feedback" id="fb-rock" aria-live="polite"></div><div class="hint" id="hint-rock"></div>
 </section>
-<footer>Keep exploring · Listen closely · Learn something new ♡</footer>
+<footer>Keep exploring · Listen closely · Learn something new ♡  ✦  You’ve got this!</footer>
 </main>
 <script>
 const chosen={};
@@ -76,5 +125,20 @@ document.querySelectorAll('[data-check]').forEach(btn=>btn.addEventListener('cli
 document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.reset;delete chosen[key];document.querySelectorAll('[data-group="'+key+'"] .option').forEach(x=>x.classList.remove('selected'));document.getElementById('fb-'+key).textContent='';document.getElementById('fb-'+key).className='feedback';document.getElementById('hint-'+key).textContent=''}));
 const matchAnswers={m1:'a',m2:'b',m3:'c'};document.getElementById('check-match').addEventListener('click',()=>{const vals=Object.keys(matchAnswers).map(k=>document.getElementById(k).value);const fb=document.getElementById('fb-match');const hint=document.getElementById('hint-match');if(vals.some(v=>!v)){fb.textContent='One or more matches are blank. Complete all three, then check again.';fb.className='feedback bad';hint.textContent='Classical: orchestras and composers. Jazz: improvisation and swing. Hip-hop: rhythmic spoken vocals.';return}const score=vals.filter((v,i)=>v===matchAnswers[Object.keys(matchAnswers)[i]]).length;fb.textContent=score===3?'Perfect match! All three genres are correct.':score+' of 3 correct. Review the descriptions and change the mismatched choices.';fb.className='feedback '+(score===3?'good':'bad');hint.textContent='Classical → orchestras and composers; Jazz → improvisation and swing; Hip-hop → rhymed, rhythmically spoken vocals.'});
 document.getElementById('reset-match').addEventListener('click',()=>{Object.keys(matchAnswers).forEach(k=>document.getElementById(k).value='');document.getElementById('fb-match').textContent='';document.getElementById('fb-match').className='feedback';document.getElementById('hint-match').textContent=''});
+
+/* Tiny celebration burst for correct answers */
+function celebrate(target){
+ const rect=target.getBoundingClientRect();
+ const symbols=['✨','♫','🎀','💖','⭐'];
+ for(let i=0;i<9;i++){
+  const s=document.createElement('span');s.className='sparkle';s.textContent=symbols[i%symbols.length];
+  s.style.left=(rect.left+rect.width*(.2+Math.random()*.6))+'px';
+  s.style.top=(rect.top+rect.height*.45)+'px';
+  s.style.setProperty('--dx',(Math.random()*120-60)+'px');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+ }
+}
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{if(document.getElementById('fb-'+b.dataset.check).classList.contains('good'))celebrate(b)}));
+document.getElementById('check-match').addEventListener('click',()=>{if(document.getElementById('fb-match').classList.contains('good'))celebrate(document.getElementById('check-match'))});
 </script>
 </body></html>
